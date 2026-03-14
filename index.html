@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VC Lens Thesis Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Founder x VC Operating Lens</p>
+        <h1>VC Lens Thesis Lab</h1>
+      </div>
+      <div class="status-wrap">
+        <span id="connectionState" class="pill">API: Checking…</span>
+        <span id="micState" class="pill">Mic: Idle</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card input-panel">
+        <h2>Input</h2>
+        <p>Dictate your startup thesis and get investor-grade analysis in seconds.</p>
+
+        <label for="startupName">Startup Name</label>
+        <input id="startupName" type="text" placeholder="Nova Compliance" />
+
+        <label for="strategyInput">Thesis / Product / GTM Strategy</label>
+        <textarea id="strategyInput" rows="11" placeholder="We are building ... for ... and we will charge ..."></textarea>
+
+        <div class="btn-row">
+          <button id="micToggle" class="btn primary" type="button">🎙 Start Dictation</button>
+          <button id="analyzeBtn" class="btn accent" type="button">Run VC Analysis</button>
+          <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="card score-panel">
+        <h2>VC Snapshot</h2>
+        <div class="metrics">
+          <article><h3>Market Density</h3><p id="densityScore">--</p></article>
+          <article><h3>Uniqueness</h3><p id="uniquenessScore">--</p></article>
+          <article><h3>Execution Risk</h3><p id="executionRisk">--</p></article>
+          <article><h3>Investability</h3><p id="investabilityScore">--</p></article>
+          <article><h3>Confidence</h3><p id="confidenceScore">--</p></article>
+        </div>
+
+        <article class="result-box"><h3>Outlook</h3><p id="outlookText">Run analysis to generate outlook.</p></article>
+        <article class="result-box"><h3>Sector / Segment</h3><p id="sectorSegment">--</p></article>
+        <article class="result-box"><h3>VC Memo</h3><ul id="vcMemoList"></ul></article>
+      </section>
+
+      <section class="card chart-panel">
+        <h2>Market & Economics Charts</h2>
+        <div class="chart-grid">
+          <article class="result-box">
+            <h3>TAM / SAM / SOM (Billions USD)</h3>
+            <canvas id="marketBarChart" width="520" height="240" aria-label="Market sizing chart"></canvas>
+          </article>
+          <article class="result-box">
+            <h3>5-Year SAM Projection</h3>
+            <canvas id="samProjectionChart" width="520" height="240" aria-label="SAM growth chart"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="card business-panel">
+        <h2>Business Model & Unit Economics</h2>
+        <article class="result-box"><h3>Suggested Pricing</h3><ul id="pricingList"></ul><p id="pricingRationale"></p></article>
+        <article class="result-box"><h3>Unit Economics</h3><ul id="economicsList"></ul></article>
+      </section>
+
+      <section class="card roadmap-panel">
+        <h2>Feature Roadmap</h2>
+        <div id="roadmapContainer" class="roadmap-grid"></div>
+      </section>
+
+      <section class="card insight-panel">
+        <h2>Strategic Insights</h2>
+        <article class="result-box"><h3>Likely Alternatives</h3><ul id="alternativesList"></ul></article>
+        <article class="result-box"><h3>Major Blockers</h3><ul id="blockersList"></ul></article>
+        <article class="result-box"><h3>Recommendations</h3><ul id="recommendationsList"></ul></article>
+        <div class="btn-row"><button id="exportBtn" class="btn ghost" type="button">Export JSON</button></div>
+      </section>
+
+      <section class="card history-panel">
+        <h2>Recent Runs</h2>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <template id="historyItemTemplate">
+      <li>
+        <button type="button" class="history-item">
+          <strong class="history-name"></strong>
+          <span class="history-meta"></span>
+        </button>
+      </li>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
